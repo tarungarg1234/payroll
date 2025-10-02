@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start All Services",
+      "dependsOn": [
+        "Employee Service",
+        "Attendance Service",
+        "Gateway CLI"
+      ],
+      "dependsOrder": "parallel"
+    },
+    {
+      "label": "Stop All Services",
+      "type": "shell",
+      "command": "taskkill /F /IM java.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "Employee Service",
+      "type": "shell",
+      "command": "cd employee-service && mvn spring-boot:run",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "isBackground": true
+    },
+    {
+      "label": "Attendance Service",
+      "type": "shell",
+      "command": "cd attendance-service && mvn spring-boot:run",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "isBackground": true
+    },
+    {
+      "label": "Gateway CLI",
+      "type": "shell",
+      "command": "cd gateway-cli && mvn spring-boot:run",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "isBackground": true
+    }
+  ]
+}
